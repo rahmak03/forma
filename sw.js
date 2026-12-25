@@ -1,5 +1,5 @@
 // Forma: startet sofort aus dem Speicher und holt neue Versionen im Hintergrund.
-const C='forma-v19',F=['./','./index.html','./three.min.js','./body.js','./bilder.js','./manifest.webmanifest','./icon-m-180.png','./icon-m-192.png','./icon-m-512.png'];
+const C='forma-v20',F=['./','./index.html','./three.min.js','./body.js','./bilder.js','./manifest.webmanifest','./icon-h-180.png','./icon-h-192.png','./icon-h-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('forma-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

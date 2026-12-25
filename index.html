@@ -12,8 +12,8 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#0d0f12">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-m-180.png">
-<link rel="icon" href="icon-m-192.png">
+<link rel="apple-touch-icon" href="icon-h-180.png">
+<link rel="icon" href="icon-h-192.png">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b0a09);--card:light-dark(#f4f2f0,#191715);--card2:light-dark(#e8e4e1,#2a2724);--ink:light-dark(#170c06,#fbf7f4);--mut:light-dark(#6d625b,#a59a93);--line:light-dark(#e2ddd9,#2d2926);--acc:#ff5a1f;--accT:light-dark(#c93a05,#ff7a45);--on:#1c0800;--good:light-dark(#0f7d43,#42d17f);--pro:light-dark(#2563d9,#6ea2ff);--carb:light-dark(#b07a00,#ffc23d);--fat:light-dark(#a33bb0,#e08cec);--num:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -1613,7 +1613,7 @@ function shSet(){const g=S.settings;return{t:'Einstellungen',h:`<h3 class="sec" 
  <h3 class="sec">Von anderer App wechseln</h3><p style="margin-bottom:12px">Übernimm deine Trainings aus Lyfta, Hevy oder Strong. Exportiere sie dort als CSV-Datei und lade sie hier.</p><label class="btn q" style="cursor:pointer">CSV-Datei laden<input type="file" id="impC" accept=".csv,text/csv,text/plain" hidden></label>${CL()?'':'<button class="btn q" style="margin-top:10px" data-a="csv">Meine Trainings als CSV sichern</button>'}
 ${CL()?'':'<h3 class="sec">Garmin</h3><p style="margin-bottom:12px">Prüf, ob Forma Puls, Schlaf und Aktivitäten aus Garmin Connect lesen kann.</p><button class="btn q" data-a="garmin">Garmin-Verbindung testen</button>'}
  <h3 class="sec">Backup</h3><p style="margin-bottom:12px">${DB?'Deine Daten werden mit deinem Claude-Konto abgeglichen.':'Deine Daten liegen nur auf diesem Gerät. Sichere sie ab und zu in der Dateien-App oder iCloud.'}</p>${CL()?'':`<button class="btn" data-a="exp">Backup-Datei sichern</button><label class="btn q" style="margin-top:10px;cursor:pointer">Backup-Datei laden<input type="file" id="impF" accept=".json,application/json" hidden></label>`}
- <details style="margin-top:14px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:600">Backup als Text</summary><textarea class="inp" id="bk" style="height:110px;padding:12px;font-size:16px" aria-label="Backup-Text" placeholder="Backup hier einfügen"></textarea><div class="fg" style="margin-top:8px"><button class="btn q sm" data-a="cpy">Kopieren</button><button class="btn q sm" data-a="pst">Einspielen</button></div></details><p class="s" style="margin-top:26px">Forma 8.1 (3D-Körpermodell: MakeHuman, CC0; Darstellung: three.js, MIT)</p>`}}
+ <details style="margin-top:14px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:600">Backup als Text</summary><textarea class="inp" id="bk" style="height:110px;padding:12px;font-size:16px" aria-label="Backup-Text" placeholder="Backup hier einfügen"></textarea><div class="fg" style="margin-top:8px"><button class="btn q sm" data-a="cpy">Kopieren</button><button class="btn q sm" data-a="pst">Einspielen</button></div></details><p class="s" style="margin-top:26px">Forma 8.2 (3D-Körpermodell: MakeHuman, CC0; Darstellung: three.js, MIT)</p>`}}
 let rB=null;
 function restore(t){try{const o=JSON.parse(t);if(!o||!o.workouts||!o.settings)throw 0;const c=clean(o),bad=Object.keys(o.workouts).length-Object.keys(c.workouts).length;rB={o:c,bad};go2(shRest)}catch(e){toast('Das ist kein gültiges Forma-Backup')}}
 const wSt=x=>{const L=Object.values(x).sort((a,b)=>b.end-a.end);return L.length+(L.length===1?' Training':' Trainings')+(L.length?', zuletzt am '+fD(L[0].date):'')};
